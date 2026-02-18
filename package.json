@@ -1,0 +1,22 @@
+{
+  "name": "genassist-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Pre-commit hooks for GenAssist",
+  "scripts": {
+    "prepare": "husky install"
+  },
+  "devDependencies": {
+    "husky": "^9.0.11",
+    "lint-staged": "^15.2.2"
+  },
+  "lint-staged": {
+    "frontend/**/*.{ts,tsx,js,jsx}": [
+      "cd frontend && eslint --fix",
+      "cd frontend && prettier --write"
+    ],
+    "frontend/**/*.{json,css,md}": [
+      "cd frontend && prettier --write"
+    ]
+  }
+}
